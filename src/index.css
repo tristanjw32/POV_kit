@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Accent tokens are named for the parties in the story, not for hues.
+   pov.config.js sets the three --pov-* values at runtime, so re-theming for a
+   client is one edit there and never a search-and-replace through components. */
+:root {
+  --pov-upstream: #0F766E;
+  --pov-downstream: #4338CA;
+  --pov-inference: #7C3AED;
+}
+
+@theme inline {
+  --color-bg: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-card-border: #E2E8F0;
+  --color-surface: #F1F5F9;
+
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+
+  --color-upstream: var(--pov-upstream);
+  --color-downstream: var(--pov-downstream);
+  --color-inference: var(--pov-inference);
+
+  --color-danger: #DC2626;
+  --color-warning: #B45309;
+  --color-success: #15803D;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* New records injected by the interactive surface pulse briefly. Watching their
+   own scenario enter the model is the moment people remember. */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+  50%      { box-shadow: 0 0 20px 4px rgba(124, 58, 237, 0.18); }
+}
+.new-record { animation: pulse-glow 2s ease-in-out 3; }
+
+@keyframes dash-flow { to { stroke-dashoffset: -20; } }
+.inference-dash { stroke-dasharray: 8 4; animation: dash-flow 1s linear infinite; }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-break { break-before: page; }
+  main { overflow: visible !important; height: auto !important; }
+}

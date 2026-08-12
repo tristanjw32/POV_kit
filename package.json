@@ -1,0 +1,29 @@
+{
+  "name": "pov-kit",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reusable shell for building client-facing point-of-view assets: tension -> idea -> proof -> reality check -> the move",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && vite build",
+    "validate": "node scripts/validate.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "npm run validate && npm run smoke",
+    "preview": "vite preview",
+    "serve": "node server/serve.js"
+  },
+  "dependencies": {
+    "lucide-react": "1.7.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "3.8.1",
+    "zustand": "5.0.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.2.2",
+    "@vitejs/plugin-react": "6.0.1",
+    "tailwindcss": "4.2.2",
+    "vite": "8.2.1"
+  }
+}
