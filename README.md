@@ -55,11 +55,12 @@ whoever builds it remembering all of the above.
 
 ```bash
 npm install
-npm run dev                            # see the worked example running
+npm run dev                            # runs whichever POV pov.config.js names
 ```
 
-The kit ships pointing at `povs/example-release-seam`, a complete POV you can read
-and drive before writing anything. To start your own:
+`ACTIVE_POV` in `pov.config.js` selects which POV this checkout serves — set it to
+`example-release-seam` for the worked reference, which is a complete POV you can
+read and drive before writing anything. To start your own:
 
 ```bash
 cp -r povs/_template povs/my-topic     # start a new POV

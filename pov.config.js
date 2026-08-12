@@ -8,7 +8,7 @@
  * own slug — and copy povs/_template rather than the example, so the validator can
  * tell you what is still missing.
  */
-export const ACTIVE_POV = 'example-release-seam';
+export const ACTIVE_POV = 'cyber-twin';
 
 /** Theme tokens. Two accents — one per side of the seam — plus a colour for the inference itself. */
 export const THEME = {

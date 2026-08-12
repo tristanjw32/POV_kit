@@ -16,8 +16,9 @@ example POV written, and the whole thing run end to end for the first time.
 `npm run check` is clean. `npm run build` succeeds. All 18 views across the five
 acts render. The production server starts, serves, and enforces its guards.
 
-The next piece of work is the first client POV — `cyber-twin` — which is roughly
-half written and is deliberately untouched.
+The first client POV — **`cyber-twin`** — is now complete as well. Both POVs
+validate clean and render all 18 views. `ACTIVE_POV` currently points at
+`cyber-twin`; switch it to `example-release-seam` for the worked reference.
 
 ---
 
@@ -85,9 +86,7 @@ Three further decisions taken while finishing:
 
 ---
 
-## Unfinished
-
-### `povs/cyber-twin/` — the first client POV
+## `povs/cyber-twin/` — the first client POV
 
 **"The Twin You Already Own"** — thesis: your security stack already records, at
 per-event resolution and in real time, how the organisation actually works; the
@@ -95,32 +94,49 @@ highest-fidelity digital twin you will ever own is sitting in your SIEM,
 mislabelled as threat data. Generic (unbranded), cross-industry, aimed at
 COO / CIO / CISO / transformation lead / internal audit.
 
-| File | Lines | State |
-|---|---|---|
-| `meta.js` | 40 | Done — 3 reading paths (exec 6min, security 15min, full 30min) |
-| `tension.js` | 81 | Done |
-| `idea.js` | 59 | Done |
-| `domain.js` | 644 | Done |
-| `proof.js` | 340 | Done — 6 views: coverage, observed, realities, planes, scenario, controls |
-| `reality.js` | — | **Missing** |
-| `move.js` | — | **Missing** |
-| `index.js` | — | **Missing** |
-| `privacy.js` | — | **Missing** — the topic plainly needs it |
+Complete as of 2026-08-12. Validates clean, renders all 18 views.
 
-Left deliberately untouched: this is the next piece of work and the first real use
-of the kit. `npm run validate -- --all` reports it as having no `index.js`, which
-is correct and is the reminder.
+**Three commitments run through every act.** Anything added later has to honour all
+three or the argument comes apart — they are recorded at the top of `index.js`:
 
-Note that the reading paths in `meta.js` and the view ids in `proof.js` were
-written before the kit ran. Check they agree once `index.js` exists — the validator
-does not currently cross-check reading-path routes against view ids.
+1. A derived, pseudonymised, read-only view that never leaves the security
+   tenancy. Hourly batch, no live query path, no write path.
+2. Privacy is Act One, not an appendix. No individual-level output, cohorts below
+   five suppressed in the view definition, and the analysis layer refuses
+   individual-level requests rather than omitting the feature.
+3. It is a trade with the security function, not an extraction request.
+
+Two consequences worth knowing before editing it:
+
+- **Deployment options differ on operating model, not architecture.** The usual
+  our-tenancy / client-tenancy / air-gapped trio does not apply, because commitment
+  1 fixes where this runs. The three options differ on who operates it and where
+  the *model* runs. An option that moved data outside the boundary would be easier
+  to sell and would dismantle the argument.
+- **Success criteria cannot use divergence count.** The trend rises through week
+  five as coverage improves, then falls — that is the instrument coming into focus
+  and it is the honest shape. Criteria key off coverage, precision and closure
+  instead. A "reduce divergences" target would make week five read as failure.
+
+Fixed while completing it: `LK-010` cited `TLM-0109` (the settlement post-change
+observation) as evidence for a claim about procurement approval traffic. It passed
+every referential check and was still wrong. A new `TLM-0106` supplies the
+behavioural half of that confirmation. Currency standardised to USD throughout —
+the kit hardcodes `$` in `Summary.jsx` and `MetricCard`, so a GBP POV would
+misrender. That is a kit limitation, noted below.
 
 ---
 
 ## Open
 
-- **Repo home.** Not yet under version control at the time this was written; a
-  first commit and a GitHub repo are the immediate next step.
+- **Currency is hardcoded to `$`.** `Summary.jsx` (total impact line) and
+  `MetricCard`'s `currency` format both assume dollars, as does `ValueModel`'s `$`
+  unit. A GBP or EUR POV renders with the wrong symbol. The fix is a currency token
+  in `THEME`; until then, POVs must be written in USD. This bit `cyber-twin`, which
+  originally carried a GBP figure.
+- **Reading-path validation.** `meta.readingPaths[].route` entries are still not
+  checked against actual view ids. A typo produces a route that silently skips a
+  page. Both current POVs were checked by hand and are correct.
 - **Where this gets served.** `server/serve.js` defaults to port **3020**, which is
   **already occupied on this VPS** by an unrelated `next-server` process (and that
   process is bound to `*:3020`, not loopback, which is worth a separate look). Any
@@ -136,15 +152,14 @@ does not currently cross-check reading-path routes against view ids.
   it would prove the abstraction and test whether nine hand-built views survive the
   seven built-in kinds. It would also risk a live client-facing asset for no
   client-visible gain.
-- **Reading-path validation.** `meta.readingPaths[].route` entries are not checked
-  against actual view ids. A typo there produces a route that silently skips a
-  page. Worth a validator rule.
 
 ---
 
 ## Next actions
 
-1. `git init`, first commit, push to the GitHub repo once it exists
-2. Write `povs/cyber-twin/reality.js`, `move.js`, `privacy.js`, `index.js`
-3. `npm run check` on cyber-twin — clear every error, justify every warning
-4. Decide serving: port, PM2 entry, service user, tunnel hostname
+1. Decide serving for `cyber-twin`: port (3020 is taken on the VPS), PM2 entry,
+   `app-*` service user, Cloudflare Tunnel hostname
+2. Exercise the interactive surface against a live model — it is the one part of
+   either POV that has never been run end to end, because it needs `ANTHROPIC_API_KEY`
+3. Add the currency token, and the reading-path validator rule
+4. Read `cyber-twin` on a phone before it goes in front of anyone

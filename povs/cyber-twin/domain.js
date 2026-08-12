@@ -282,7 +282,7 @@ export const records = [
     actor: 'svc_cmdb_sync',
     title: 'CMDB state: retired, decommissioned FY25',
     narrative:
-      'Configuration item LegacyQMS carries install_status "Retired" with a decommission date of 2025-11-30, recorded by the application rationalisation programme. The programme reported £340K of annual licence and support saving on the strength of this record and closed. Two of the three business capabilities it supported were migrated. The third was scheduled for "phase 2", which was never funded, and the shutdown never happened because someone raised an exception that was never tracked.',
+      'Configuration item LegacyQMS carries install_status "Retired" with a decommission date of 2025-11-30, recorded by the application rationalisation programme. The programme reported $340K of annual licence and support saving on the strength of this record and closed. Two of the three business capabilities it supported were migrated. The third was scheduled for "phase 2", which was never funded, and the shutdown never happened because someone raised an exception that was never tracked.',
     fields: {
       sys_class_name: 'cmdb_ci_appl',
       name: 'LegacyQMS',
@@ -290,7 +290,7 @@ export const records = [
       decommission_date: '2025-11-30',
       owned_by: '(vacant)',
       support_group: '(dissolved)',
-      claimed_saving: 'GBP 340,000 p.a.',
+      claimed_saving: 'USD 340,000 p.a.',
     },
     provenance: 'SYNTHETIC',
   },
@@ -358,6 +358,31 @@ export const records = [
       ConsecutiveCleanCycles: 7,
       LegacyAccountAuths: 0,
       Table: 'IdentityDirectoryEvents',
+    },
+    provenance: 'SYNTHETIC',
+  },
+  {
+    // Confirmatory telemetry for RP-001. The procurement correction has to be
+    // evidenced on the telemetry side too, or the confirmatory link is asserting
+    // a change in behaviour from a business record that cannot see behaviour.
+    id: 'TLM-0106',
+    sourceId: 'telemetry',
+    entityId: 'LIFNR-0000010042',
+    ts: '2026-03-19',
+    type: 'Activity sequence',
+    priority: 3,
+    actor: '6 users, procurement',
+    title: 'Approval traffic has moved from the shared mailbox into the platform',
+    narrative:
+      'Across the four weeks since the correction, messages to procurement-approvals@contoso.com carrying spreadsheet attachments fall from a mean of 14 per week to 1, while authenticated sessions against the Ariba supplier request module rise from 2 per week to 19. The residual mailbox traffic is two threads, both chasing requests that already exist in the platform. Workbook edits under \\\\fs01\\procurement\\_working drop to zero. This is the behavioural half of the confirmation: the business record shows the reference field populated, and the telemetry shows the work that populates it happening where it is supposed to.',
+    fields: {
+      Timestamp: '2026-03-19T10:07:31Z',
+      AppDisplayName: 'SAP Ariba',
+      MailboxAttachmentsPerWeek: '14 → 1',
+      AriabSessionsPerWeek: '2 → 19',
+      WorkingFolderEdits: 0,
+      DistinctAccounts: 6,
+      Table: 'EmailEvents + SigninLogs + DeviceFileEvents',
     },
     provenance: 'SYNTHETIC',
   },
@@ -484,7 +509,7 @@ export const links = [
     toRecord: 'BUS-4105',
     confidence: 0.96,
     mechanism:
-      'The CMDB records LegacyQMS as retired with a decommission date of 2025-11-30 and a claimed £340K annual saving. Sign-in telemetry shows 1,180 successful authentications from 23 users across the eight weeks after that date, with a month-end shape consistent with a live quality process. The saving was booked, the application was not switched off, and the host is unpatched with no owner.',
+      'The CMDB records LegacyQMS as retired with a decommission date of 2025-11-30 and a claimed $340K annual saving. Sign-in telemetry shows 1,180 successful authentications from 23 users across the eight weeks after that date, with a month-end shape consistent with a live quality process. The saving was booked, the application was not switched off, and the host is unpatched with no owner.',
     linkType: 'Rationalisation reported but not completed',
     latency: '86 days and continuing',
     impact: { cost: 340000, hours: 0, note: 'Claimed saving not realised, plus an unowned unpatched host' },
@@ -524,7 +549,7 @@ export const links = [
   {
     id: 'LK-010',
     clusterId: 'RP-001',
-    fromRecord: 'TLM-0109',
+    fromRecord: 'TLM-0106',
     toRecord: 'BUS-4107',
     confidence: 0.66,
     mechanism:
@@ -544,7 +569,7 @@ export const clusters = [
     title: 'Supplier onboarding runs outside the system of record',
     rootCause:
       'The approval step was never built into Ariba for the exception path, so it lives in a shared mailbox and a circulating workbook. Vendor creation in SAP is clean and complete, which is why every control test passes: the tests sample the population that has records, and this path by construction has none.',
-    upstreamRecords: ['TLM-0101', 'TLM-0102', 'TLM-0109'],
+    upstreamRecords: ['TLM-0101', 'TLM-0102', 'TLM-0106'],
     downstreamRecords: ['BUS-4101', 'BUS-4102', 'BUS-4107'],
     linkCount: 3,
     status: 'IN_PROGRESS',
