@@ -124,6 +124,26 @@ export function Interactive({ view }) {
 function Result({ data, onSeeInModel }) {
   const { upstreamRecord, downstreamRecord, link, assessment } = data;
 
+  // A manifest may instruct the model to decline — a request that crosses a stated
+  // red line, or an input carrying no process to analyse. Those come back with no
+  // records and no link, and must not be dressed as an analysis that found nothing:
+  // the assessment carries the reason, and it is the whole answer.
+  const declined = !upstreamRecord && !link;
+
+  if (declined) {
+    return (
+      <div className="space-y-4">
+        <Panel className="border-warning/30 bg-warning/5">
+          <Kicker>Declined</Kicker>
+          <p className="text-xs text-text-secondary leading-relaxed">
+            No analysis was produced for this input. The reasoning is below.
+          </p>
+        </Panel>
+        <Assessment assessment={assessment} />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -158,16 +178,7 @@ function Result({ data, onSeeInModel }) {
         </Panel>
       )}
 
-      {assessment && typeof assessment === 'object' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {Object.entries(assessment).map(([k, v]) => (
-            <Panel key={k}>
-              <Kicker>{k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()).trim()}</Kicker>
-              <p className="text-xs text-text-secondary leading-relaxed">{String(v)}</p>
-            </Panel>
-          ))}
-        </div>
-      )}
+      <Assessment assessment={assessment} />
 
       <button
         onClick={onSeeInModel}
@@ -175,6 +186,20 @@ function Result({ data, onSeeInModel }) {
       >
         See it in the model <ArrowRight size={13} />
       </button>
+    </div>
+  );
+}
+
+function Assessment({ assessment }) {
+  if (!assessment || typeof assessment !== 'object') return null;
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {Object.entries(assessment).map(([k, v]) => (
+        <Panel key={k}>
+          <Kicker>{k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()).trim()}</Kicker>
+          <p className="text-xs text-text-secondary leading-relaxed">{String(v)}</p>
+        </Panel>
+      ))}
     </div>
   );
 }

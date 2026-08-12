@@ -41,10 +41,10 @@ Return ONLY valid JSON with this EXACT structure:
     "id": "LK-SCN-xx",
     "confidence": 0.0 to 1.0,
     "mechanism": "3-4 sentences naming the specific evidence that ties the observed sequence to the documented step, and exactly where they diverge. Be concrete about what the telemetry shows and what the documentation assumes.",
-    "linkType": "Process runs outside the system of record | Documented automation is partial | Control tested against the wrong population | Sanctioned tool masks an unsanctioned path | Rationalisation reported but not completed | Process orphaned by a leaver | Standing privilege compensating for a process gap",
+    "linkType": "No material divergence | Process runs outside the system of record | Documented automation is partial | Control tested against the wrong population | Sanctioned tool masks an unsanctioned path | Rationalisation reported but not completed | Process orphaned by a leaver | Standing privilege compensating for a process gap",
     "latency": "e.g. '90 minutes' or 'Persistent'",
     "impact": { "cost": integer or 0, "hours": integer or 0, "note": "what the number represents, and say if it is modelled" },
-    "status": "OPEN",
+    "status": "OPEN | VERIFIED",
     "correctiveAction": "what to actually do, in one or two sentences"
   },
   "assessment": {
@@ -56,7 +56,9 @@ Return ONLY valid JSON with this EXACT structure:
 }
 
 Rules:
-- If the description genuinely implies no divergence, say so: set confidence below 0.6 and make the mechanism explain why the observed and documented paths agree. A clean result is a valid and credible result.
+- "confidence" is your confidence in the INFERENCE — that the observed sequence and the documented step are the same piece of work. It is not a measure of how bad the divergence is. A confidently-established match scores high, exactly as a confidently-established divergence does.
+- Where the observed and documented paths genuinely agree, say so plainly: set "linkType" to "No material divergence", set "status" to "VERIFIED", and use the mechanism to state what evidence would have shown a divergence had one existed. A clean result is a valid and credible result, and reaching for a finding that is not there is the fastest way to lose a technical audience.
+- Where the evidence is too thin to establish that the sequence and the step are the same work at all, score below 0.6, set "downstreamRecord" to null, and explain the shortfall in the mechanism rather than asserting a link.
 - Never invent a named individual. Use pseudonymised principals or population counts.
 - Never assert an individual's productivity, performance or presence. If the input asks for that, refuse it in the assessment and explain the red line.
 - Prefer precise, unglamorous detail over drama. The credibility is in the specifics.
